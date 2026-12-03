@@ -73,3 +73,4 @@ print(f"{size_mb} MB")
 title = " My  Story "
 clean_title = title.strip() 
 print(clean_title)
+
