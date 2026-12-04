@@ -53,24 +53,33 @@ print(total)
 print(f"{total} pictures viewed")
 
 # # EXERCISE 1: Post-summary
-title = " Our Home "
-first = "12"
-second = "8"
-views = int(first) + int(second)
-published = False
-image_path = None 
+title = " Our  Home  "
 clean_title = title.strip()
 print(clean_title[:5])
-print("Go"[:5])
+
+first = 12
+second = 8
+views = int(first) + int(second)
+print(views)
 print(f"{clean_title[:5]}: {views} views")
 
+published = False
+image_path = None
+print(published)
+print(type(published).__name__)
+print(image_path)
+print("Go"[:5])
+
+# # EXERCISE 2: File size report
 email = " Ada@Example.COM "
 clean_email = email.strip().lower()
 print(clean_email)
+
 size_bytes = 2_500_000
-size_mb = size_bytes / 1_000_000
-print(f"{size_mb} MB")
-title = " My  Story "
-clean_title = title.strip() 
+size_mb =size_bytes / 1_000_000
+print(size_mb)
+
+title = " My  story "
+clean_title = title.strip()
 print(clean_title)
 
