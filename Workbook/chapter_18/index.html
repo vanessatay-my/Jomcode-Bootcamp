@@ -1,0 +1,48 @@
+<!-- Worked example 1: complete HTML document -->
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JomCode workbook</title>
+</head>
+<body>
+</body>
+</html>
+
+<!-- Worked example 1: Document and page landmarks -->
+<header><h1>Postlight</h1></header>
+<nav aria-label="Main"><a href="#posts">Posts</a></nav>
+<main id="posts"><h2>Community posts</h2></main>
+<footer>JomCode Coding Bootcamp</footer>
+
+<!-- Worked example 2: A post article -->
+ <article>
+    <h3>Hello, JomCode</h3>
+    <p>A community blog built while learning.</p>
+    <a href="#editor">Write a response</a>
+</article>
+
+<!--Worked example 3: Labelled editor form -->
+<form id="editor">
+    <label for="title">Post title</label>
+    <input id="title" name="title" required maxlength="160">
+    <label for="body">Post body</label>
+    <textarea id="body" name="body" required></textarea>
+    <button type="submit">Publish</button>
+</form>
+
+<!--Worked example 4: Images and meaningful alternatives -->
+<figure>
+    <img src="disney.png" alt="JomCode practice post image" width="480" height="240">
+    <figcaption>A locally supplied practice image</figcaption>
+</figure>
+
+<!-- Exercise 1: Image input -->
+ <label for="image">Post image</label>
+ <input id="image" name="image" type="file"
+        accept="image/png, image/jpeg, image/webp">
+
+<!--Exercise 2: Accessible status -->
+<button type="button">Refresh Posts</button>
+<p role="status">Posts are ready.</p>
