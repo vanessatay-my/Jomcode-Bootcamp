@@ -54,7 +54,41 @@ def delete_post(post_id: int):
             cur.execute("delete from jomcode_lesson_posts where id=%s", (post_id,))
             if cur.rowcount == 0:
                 raise HTTPException(404, "Post not found")
-            return Response(status_code=204)
-        
-app.include_router(router)
-        
+    return Response(status_code=204)
+
+# Exercise 1: Single record endpoint
+@router.get("/{post_id}")
+def get_post(post_id: int):
+    with connection() as conn:
+        with conn.cursor(row_factory=dict_row) as cur:
+            cur.execute(
+                "select * from jomcode_lesson_posts where id=%s",
+                (post_id,)
+            )
+            row = cur.fetchone()
+            if row is None:
+                raise HTTPException(404, "Missing Records")
+            return row
+
+# Exercise 2: Reusable validator
+def validate_title(title: str):
+    cleaned_title = title.strip()
+
+    if not cleaned_title:
+        raise HTTPException(422, "Title cannot be empty")
+
+    return cleaned_title
+
+@router.post("/checked", status_code=201)
+def create_checked_post(payload: PostInput):
+    title = validate_title(payload.title)
+
+    with connection() as conn:
+        with conn.cursor(row_factory=dict_row) as cur:
+            cur.execute(
+                "insert into jomcode_lesson_posts(title) values (%s) returning *",
+                (title,)
+            )
+            return cur.fetchone()
+
+app.include_router(router)        
